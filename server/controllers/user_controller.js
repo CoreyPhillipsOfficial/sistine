@@ -4,8 +4,8 @@ const { verify } = require("jsonwebtoken");
 
 const { createToken } = require("./helpers");
 
-const stripeKey =
-  "sk_test_51OEFlnCJ8PraGfLbmp0E9NKoPZtliGua7uF2EgCDA2CHGdHNfpK5ZI4go2sSVpiMmr4y9VQjkT7dlqzKsv2RCF3Y00XWNuVYxm";
+const stripeKey = process.env.STRIPE_SECRET_KEY;
+if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is required");
 const stripe = require("stripe")(stripeKey);
 
 const user_controller = {

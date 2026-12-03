@@ -4,9 +4,9 @@ const { verify } = require("jsonwebtoken");
 
 const { createToken } = require("./helpers");
 
-const stripeKey =
-  "sk_test_51OEFlnCJ8PraGfLbmp0E9NKoPZtliGua7uF2EgCDA2CHGdHNfpK5ZI4go2sSVpiMmr4y9VQjkT7dlqzKsv2RCF3Y00XWNuVYxm";
-const stripe = require("stripe")(stripeKey);
+const stripe = process.env.STRIPE_SECRET_KEY
+  ? require("stripe")(process.env.STRIPE_SECRET_KEY)
+  : null;
 
 const user_controller = {
   // Register a user
@@ -95,6 +95,8 @@ const user_controller = {
   },
 
   async checkout(req, res) {
+    if (!stripe) return res.status(503).json({ error: "Checkout is not configured." });
+
     try {
       const items = req.body.items;
       let lineItems = [];
